@@ -9,7 +9,7 @@ High-hashrate, low-power Pearl miner for NVIDIA GPU rigs on Linux, HiveOS, and W
 ## Why Miners Run `necklace-m`
 
 - **Maximum hashrate out of the box:** Auto-tunes every GPU on startup with zero manual tuning required.
-- **Zero-drop Pearl V3 → V4 switch:** Runs both Pearl V3 and Pearl V4 and transitions automatically at the fork boundary (`--cert-version auto`).
+- **Automatic Pearl V3 → V4 switch:** Runs both Pearl V3 and Pearl V4 and switches automatically at the fork boundary without a restart (`--cert-version auto`).
 - **Built for 24/7 stability:** Built-in thermal guard, clean `[q]` / `SIGTERM` shutdown, per-GPU telemetry, live split-screen terminal UI, and plain log mode (`--no-tui`) for HiveOS.
 - **1% zero-PRL-dump dev fee:** Instead of mining and selling PRL on exchanges, `necklace-m` contributes **36 seconds per hour (1.00%)** to [btcroo.io](https://btcroo.io). **0 PRL is ever sent to a developer wallet**—if `btcroo.io` is unreachable, the miner stays on your Pearl pool.
 
