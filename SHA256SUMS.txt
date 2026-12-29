@@ -1,0 +1,3 @@
+168fc6bf4e6923d724333fd4e3448ab075060309c799036f6d0450a47863e15d  necklace-m-linux-x86_64.tar.gz
+99345cc6017c1e49f03963589f39b7b8f06ff9fda16661ff3be862fc7bd09f90  necklace-m-hiveos.tar.gz
+fd83ba938efdca2be0d7efdfbb676f27f67b04cad76d4eb8fa1b076183a255b4  necklace-m-windows-x86_64.zip
