@@ -1,46 +1,65 @@
 #!/usr/bin/env bash
-set -euo pipefail
+# Sourced by HiveOS /hive/miners/custom/h-config.sh (do NOT set -e/-u or overwrite MINER_DIR).
 
-MINER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=h-manifest.conf
-. "$MINER_DIR/h-manifest.conf"
+_NECKLACE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-POOL_URL="$(echo "${CUSTOM_URL:-}" | head -n1 | tr -d '\r' | awk '{print $1}')"
-WALLET_WORKER="${CUSTOM_TEMPLATE:-}"
-POOL_PASS="${CUSTOM_PASS:-x}"
-USER_CFG="${CUSTOM_USER_CONFIG:-}"
-STATS_FILE="/run/hive/necklace-m-stats.json"
+if [[ -z "${CUSTOM_CONFIG_FILENAME:-}" && -f "$_NECKLACE_DIR/h-manifest.conf" ]]; then
+  # shellcheck source=h-manifest.conf
+  . "$_NECKLACE_DIR/h-manifest.conf"
+fi
 
-if [[ -z "$POOL_URL" ]]; then
+if [[ -z "${CUSTOM_CONFIG_FILENAME:-}" ]]; then
+  echo "ERROR: CUSTOM_CONFIG_FILENAME is empty" >&2
+  unset _NECKLACE_DIR
+  return 1 2>/dev/null || exit 1
+fi
+
+_NECKLACE_POOL_URL="$(printf '%s\n' "${CUSTOM_URL:-}" | tr -d '\r' | awk 'NF {print $1; exit}')"
+_NECKLACE_WALLET_WORKER="${CUSTOM_TEMPLATE:-}"
+_NECKLACE_POOL_PASS="${CUSTOM_PASS:-x}"
+_NECKLACE_ALGO="$(printf '%s' "${CUSTOM_ALGO:-}" | tr '[:upper:]' '[:lower:]' | tr -d '\r\n ')"
+_NECKLACE_USER_CFG="${CUSTOM_USER_CONFIG:-}"
+_NECKLACE_STATS_FILE="${NECKLACE_STATS_FILE:-/run/hive/necklace-m-stats.json}"
+
+if [[ -z "$_NECKLACE_POOL_URL" ]]; then
   echo "ERROR: CUSTOM_URL (pool URL) is empty" >&2
-  exit 1
+  unset _NECKLACE_DIR _NECKLACE_POOL_URL _NECKLACE_WALLET_WORKER _NECKLACE_POOL_PASS _NECKLACE_ALGO _NECKLACE_USER_CFG _NECKLACE_STATS_FILE
+  return 1 2>/dev/null || exit 1
 fi
-if [[ -z "$WALLET_WORKER" ]]; then
+
+if [[ -z "$_NECKLACE_WALLET_WORKER" ]]; then
   echo "ERROR: CUSTOM_TEMPLATE (wallet.worker) is empty" >&2
-  exit 1
+  unset _NECKLACE_DIR _NECKLACE_POOL_URL _NECKLACE_WALLET_WORKER _NECKLACE_POOL_PASS _NECKLACE_ALGO _NECKLACE_USER_CFG _NECKLACE_STATS_FILE
+  return 1 2>/dev/null || exit 1
 fi
 
-USER_CFG_FLAT="$(printf '%s' "$USER_CFG" | tr '\r\n' '  ')"
-CLI_ARGS="--pool ${POOL_URL} --user ${WALLET_WORKER} --pass ${POOL_PASS} --stats-file ${STATS_FILE}"
-AUTO_CERT_FLAG=""
+_NECKLACE_USER_CFG_FLAT="$(printf '%s' "$_NECKLACE_USER_CFG" | tr '\r\n' '  ')"
+_NECKLACE_CERT_VERSION=""
 
-# Default to automatic V3 -> V4 crossover if not overridden in Extra config arguments
-if ! printf ' %s ' "$USER_CFG_FLAT" | grep -qE ' (--cert-version|--algo|-a)([[:space:]]|=)'; then
-  AUTO_CERT_FLAG="--cert-version auto"
-  CLI_ARGS="${CLI_ARGS} ${AUTO_CERT_FLAG}"
-fi
-
-if [[ -n "${USER_CFG_FLAT// /}" ]]; then
-  CLI_ARGS="${CLI_ARGS} ${USER_CFG_FLAT}"
+# Default to automatic V3 -> V4 switch unless overridden in Extra config arguments
+if ! printf ' %s ' "$_NECKLACE_USER_CFG_FLAT" | grep -qE ' (--cert-version|--algo|-a)([[:space:]]|=)'; then
+  case "$_NECKLACE_ALGO" in
+    pearlhash-v4|pearl-v4|v4)
+      _NECKLACE_CERT_VERSION="4"
+      ;;
+    pearlhash-v3|pearl-v3|v3)
+      _NECKLACE_CERT_VERSION="3"
+      ;;
+    *)
+      _NECKLACE_CERT_VERSION="auto"
+      ;;
+  esac
 fi
 
 mkdir -p "$(dirname "$CUSTOM_CONFIG_FILENAME")"
 {
-  printf 'CLI_ARGS=%q\n' "$CLI_ARGS"
-  printf 'STATS_FILE=%q\n' "$STATS_FILE"
-  printf 'POOL_URL=%q\n' "$POOL_URL"
-  printf 'WALLET_WORKER=%q\n' "$WALLET_WORKER"
-  printf 'POOL_PASS=%q\n' "$POOL_PASS"
-  printf 'AUTO_CERT_FLAG=%q\n' "$AUTO_CERT_FLAG"
-  printf 'USER_CFG_FLAT=%q\n' "$USER_CFG_FLAT"
+  printf 'NECKLACE_POOL_URL=%q\n' "$_NECKLACE_POOL_URL"
+  printf 'NECKLACE_WALLET_WORKER=%q\n' "$_NECKLACE_WALLET_WORKER"
+  printf 'NECKLACE_POOL_PASS=%q\n' "$_NECKLACE_POOL_PASS"
+  printf 'NECKLACE_STATS_FILE=%q\n' "$_NECKLACE_STATS_FILE"
+  printf 'NECKLACE_CERT_VERSION=%q\n' "$_NECKLACE_CERT_VERSION"
+  printf 'NECKLACE_USER_CFG_FLAT=%q\n' "$_NECKLACE_USER_CFG_FLAT"
 } > "$CUSTOM_CONFIG_FILENAME"
+
+unset _NECKLACE_DIR _NECKLACE_POOL_URL _NECKLACE_WALLET_WORKER _NECKLACE_POOL_PASS \
+  _NECKLACE_ALGO _NECKLACE_USER_CFG _NECKLACE_STATS_FILE _NECKLACE_USER_CFG_FLAT _NECKLACE_CERT_VERSION

@@ -23,9 +23,11 @@ High-hashrate, low-power Pearl miner for NVIDIA GPU rigs on Linux, HiveOS, and W
 ## Quickstart
 
 ### HiveOS (Custom Miner)
-1. Copy the `necklace-m-hiveos.tar.gz` URL from [Releases](https://github.com/btcroo-io/necklace-m/releases).
-2. In your Flight Sheet, choose **Custom Miner**:
-   - **Algorithm:** `pearlhash`
+1. Copy the `necklace-m-1.0.0.tar.gz` download URL from [Releases](https://github.com/btcroo-io/necklace-m/releases).
+2. In your Flight Sheet, choose **Custom** miner and set:
+   - **Miner name:** `necklace-m`
+   - **Installation URL:** `https://github.com/btcroo-io/necklace-m/releases/download/v1.0.0/necklace-m-1.0.0.tar.gz`
+   - **Hash algorithm:** `pearlhash`
    - **Wallet and worker template:** `%WAL%.%WORKER_NAME%`
    - **Pool URL:** `stratum+tcp://pearl-us-1.pearlhash.io:9000`
    - **Pass:** `x`
