@@ -12,15 +12,15 @@ if [[ -s "$_NECKLACE_STATS_FILE" ]] && pgrep -x necklace-m >/dev/null 2>&1 && co
   if [[ $(( _NECKLACE_NOW - _NECKLACE_MTIME )) -le 60 ]]; then
     _NECKLACE_KHS="$(jq -r '(.khs // 0) | tostring' "$_NECKLACE_STATS_FILE" 2>/dev/null)"
     _NECKLACE_STATS="$(jq -c '{
-      hs: ([.gpus[]?.ghs // 0]),
+      hs: ([.gpus[]? | (.ghs // 0)]),
       hs_units: "ghs",
       temp: ([.gpus[]? | if (.temp_c // -1) >= 0 then .temp_c else 0 end]),
       fan: ([.gpus[]? | if (.fan_pct // -1) >= 0 then .fan_pct else 0 end]),
       uptime: (.uptime_sec // 0),
-      ver: (.ver // "1.0.0"),
+      ver: (.ver // "1.1.0"),
       ar: [(.accepted // 0), (.rejected // 0)],
       algo: (.algo // "pearlhash"),
-      bus_numbers: ([.gpus[]?.bus_num // 0])
+      bus_numbers: ([.gpus[]? | (.bus_num // 0)])
     }' "$_NECKLACE_STATS_FILE" 2>/dev/null)"
     if [[ -n "$_NECKLACE_STATS" && "$_NECKLACE_STATS" != "null" && -n "$_NECKLACE_KHS" ]]; then
       khs="$_NECKLACE_KHS"
