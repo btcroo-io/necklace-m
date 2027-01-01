@@ -1,6 +1,6 @@
 # necklace-m
 
-High-hashrate, low-power Pearl miner for NVIDIA GPU rigs on Linux, HiveOS, and Windows.
+High-hashrate, low-power Pearl miner for NVIDIA and AMD RDNA 4 GPU rigs on Linux, HiveOS, and Windows.
 
 - **Website:** https://necklace.work
 - **Downloads:** https://github.com/btcroo-io/necklace-m/releases
@@ -16,10 +16,10 @@ High-hashrate, low-power Pearl miner for NVIDIA GPU rigs on Linux, HiveOS, and W
 
 ## Supported GPUs & Drivers
 
-| Algorithm | Supported NVIDIA GPUs | Minimum Driver |
+| Algorithm | Supported GPUs | Minimum Driver |
 | --- | --- | --- |
-| **Pearl V3** | RTX 20 / 30 / 40 / 50 series | 550+ (570+ for RTX 50) |
-| **Pearl V4** | RTX 40 / 50 series | 550+ (570+ for RTX 50) |
+| **Pearl V3** | NVIDIA RTX 20 / 30 / 40 / 50 series &amp; AMD RDNA 4 (RX 9070 / RX 9070 XT) | NVIDIA 550+ (570+ for RTX 50) · AMD Adrenalin (HIP 6/7) |
+| **Pearl V4** | NVIDIA RTX 40 / 50 series | NVIDIA 550+ (570+ for RTX 50) |
 
 ## Quickstart
 
