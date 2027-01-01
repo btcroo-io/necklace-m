@@ -37,7 +37,7 @@ if [[ -s "$LOG_FILE" ]]; then
 fi
 
 # Seed an initial minimal stats file so HiveOS sees the miner starting cleanly during first-boot auto-tune
-_MINER_VER="${CUSTOM_VERSION:-1.1.0}"
+_MINER_VER="${CUSTOM_VERSION:-1.2.0}"
 printf '{"ver":"%s","algo":"pearlhash","khs":0,"uptime_sec":1,"accepted":0,"rejected":0,"gpus":[]}\n' "$_MINER_VER" \
   > "${STATS_FILE}.tmp" && mv -f "${STATS_FILE}.tmp" "$STATS_FILE"
 

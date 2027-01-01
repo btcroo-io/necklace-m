@@ -1,13 +1,14 @@
-necklace-m v1.1.0 - Windows x86_64
+necklace-m v1.2.0 - Windows x86_64
 ==================================
 
 Requirements
 ------------
 - Windows 10 or Windows 11 (64-bit)
-- NVIDIA GPU:
+- NVIDIA GPU (Driver 550+, 570+ for RTX 50 series):
   * Pearl V3: RTX 20 / 30 / 40 / 50 series
   * Pearl V4: RTX 40 / 50 series
-- NVIDIA Driver: 550+ (570+ for RTX 50 series)
+- AMD GPU (Adrenalin HIP 6/7 drivers, no ROCm SDK install required):
+  * Pearl V3: AMD RDNA 4 (RX 9070 / RX 9070 XT)
 
 Quick Start
 -----------

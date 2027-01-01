@@ -17,7 +17,7 @@ if [[ -s "$_NECKLACE_STATS_FILE" ]] && pgrep -x necklace-m >/dev/null 2>&1 && co
       temp: ([.gpus[]? | if (.temp_c // -1) >= 0 then .temp_c else 0 end]),
       fan: ([.gpus[]? | if (.fan_pct // -1) >= 0 then .fan_pct else 0 end]),
       uptime: (.uptime_sec // 0),
-      ver: (.ver // "1.1.0"),
+      ver: (.ver // "1.2.0"),
       ar: [(.accepted // 0), (.rejected // 0)],
       algo: (.algo // "pearlhash"),
       bus_numbers: ([.gpus[]? | (.bus_num // 0)])
